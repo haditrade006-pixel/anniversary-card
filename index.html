@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سالگرد ازدواجمون مبارک 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#ff4d8d;--gold:#ffd9a0;--deep:#14061f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--deep);color:#fff;font-family:Vazirmatn,Tahoma,sans-serif;overflow:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%}
+.glow{position:fixed;inset:0;background:
+ radial-gradient(60% 40% at 50% 18%,rgba(255,77,141,.28),transparent 70%),
+ radial-gradient(50% 40% at 20% 90%,rgba(130,60,220,.25),transparent 70%),
+ radial-gradient(50% 40% at 85% 80%,rgba(255,170,90,.15),transparent 70%)}
+/* gate */
+#gate{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+ background:radial-gradient(circle at 50% 40%,#3a0d33,#14061f 70%);transition:opacity 1.2s,visibility 1.2s;text-align:center;padding:24px}
+#gate.hide{opacity:0;visibility:hidden}
+.gift{font-size:84px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 25px rgba(255,77,141,.7))}
+@keyframes float{50%{transform:translateY(-14px) scale(1.05)}}
+#gate h1{font-weight:700;font-size:26px;line-height:1.8}
+#gate p{color:#ffc9dd;font-weight:300}
+#open{border:0;cursor:pointer;font:700 18px Vazirmatn,Tahoma;color:#fff;padding:14px 38px;border-radius:50px;
+ background:linear-gradient(135deg,#ff4d8d,#ff8a5c);box-shadow:0 0 0 0 rgba(255,77,141,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(255,77,141,0)}100%{box-shadow:0 0 0 0 rgba(255,77,141,0)}}
+/* main */
+main{position:relative;z-index:2;height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 18px 40px}
+.vizwrap{position:relative;width:min(320px,80vw);aspect-ratio:1;flex:none}
+#viz{width:100%;height:100%}
+.badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--gold);letter-spacing:.5px;pointer-events:none}
+.title{font-size:25px;font-weight:700;margin:2px 0 18px;text-align:center;background:linear-gradient(90deg,#ffd9a0,#ff7aa8,#ffd9a0);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.card{width:min(520px,100%);background:rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.4),inset 0 0 40px rgba(255,77,141,.07)}
+.line{font-size:18.5px;line-height:2.2;opacity:0;transform:translateY(14px);filter:blur(6px);transition:all 1.4s ease;margin-bottom:10px;font-weight:300}
+.line.show{opacity:1;transform:none;filter:none}
+.line b{font-weight:700;color:#ffd1e2}
+.last{font-weight:700;font-size:21px;color:#ffe3ee;text-align:center;margin-top:16px}
+.sep{height:1px;background:linear-gradient(90deg,transparent,rgba(255,170,200,.6),transparent);margin:16px 0}
+/* player */
+.player{width:min(520px,100%);display:flex;align-items:center;gap:12px;margin-top:18px}
+#pp{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#ff4d8d,#ff8a5c);color:#fff;font-size:18px;flex:none}
+.bar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden;direction:ltr}
+#prog{height:100%;width:0;background:linear-gradient(90deg,#ff4d8d,#ffd9a0)}
+.song{font-size:11px;color:#d9b8c9;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="glow"></div>
+
+<div id="gate">
+  <div class="gift">🎁</div>
+  <h1>یه هدیه برای تو دارم…</h1>
+  <p>صدای گوشی‌ت رو زیاد کن 💕</p>
+  <button id="open">باز کن ❤️</button>
+</div>
+
+<main>
+  <div class="vizwrap"><canvas id="viz"></canvas><div class="badge"></div></div>
+  <div class="title">سالگرد ازدواجمون مبارک 💍</div>
+
+  <section class="card">
+    <p class="line" data-t="2">تو فقط همسر من نیستی؛ <b>تو رفیق روزهای سخت، آرامش شب‌هام و دلیل لبخندهای منی.</b></p>
+    <p class="line" data-t="13">هر لحظه‌ای که کنار تو می‌گذره، برای من باارزش‌ترین خاطره دنیاست.</p>
+    <p class="line" data-t="26">دلم می‌خواد سال‌های سال، کنار هم پیر بشیم و هر روز عاشق‌تر از روز قبل باشیم.</p>
+    <div class="sep line" data-t="38" style="padding:0;margin:16px 0"></div>
+    <p class="line last" data-t="40">سالگرد ازدواجمون مبارک، تمام قلبم؛</p>
+    <p class="line last" data-t="50" style="margin-top:0">دوستت دارم بیشتر از تمام واژه‌ها😘😘😘</p>
+  </section>
+
+  <div class="player">
+    <button id="pp" aria-label="پخش/توقف">❚❚</button>
+    <div class="bar"><div id="prog"></div></div>
+  </div>
+  <div class="song">♪ Cheraghoni — Hamid Askari</div>
+</main>
+
+<audio id="song" src="song.mp3" preload="auto" loop playsinline></audio>
+
+<script>
+const $=s=>document.querySelector(s);
+const audio=$('#song'), gate=$('#gate'), pp=$('#pp');
+let actx,analyser,freq=new Uint8Array(64),bass=0,started=false;
+
+/* ---------- background: rising hearts & sparkles ---------- */
+const bg=$('#bg'),bx=bg.getContext('2d');let W,H,DPR=Math.min(devicePixelRatio||1,2);
+function resize(){W=innerWidth;H=innerHeight;bg.width=W*DPR;bg.height=H*DPR;bx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',resize);resize();
+const parts=Array.from({length:46},()=>mk(true));
+function mk(init){return{x:Math.random()*W,y:init?Math.random()*H:H+20,s:6+Math.random()*16,v:.25+Math.random()*.9,
+ sw:Math.random()*Math.PI*2,h:Math.random()<.6,c:['#ff4d8d','#ff8aa8','#ffd9a0','#c58bff','#fff'][Math.random()*5|0],a:.25+Math.random()*.5}}
+function heart(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);
+ c.bezierCurveTo(x,y-s*.2,x-s*.6,y-s*.2,x-s*.6,y+s*.2);
+ c.bezierCurveTo(x-s*.6,y+s*.6,x,y+s*.8,x,y+s*1.05);
+ c.bezierCurveTo(x,y+s*.8,x+s*.6,y+s*.6,x+s*.6,y+s*.2);
+ c.bezierCurveTo(x+s*.6,y-s*.2,x,y-s*.2,x,y+s*.3);c.closePath()}
+function drawBg(t){
+ bx.clearRect(0,0,W,H);
+ for(const p of parts){
+  p.y-=p.v*(1+bass*2.4);p.sw+=.02;const x=p.x+Math.sin(p.sw)*18;
+  if(p.y<-30){Object.assign(p,mk(false),{x:Math.random()*W})}
+  bx.globalAlpha=Math.min(1,p.a+bass*.4);bx.fillStyle=p.c;bx.shadowColor=p.c;bx.shadowBlur=14;
+  const s=p.s*(1+bass*.5);
+  if(p.h){heart(bx,x,p.y,s)}else{bx.beginPath();bx.arc(x,p.y,s*.14,0,7)}
+  bx.fill();
+ }
+ bx.globalAlpha=1;bx.shadowBlur=0;
+}
+
+/* ---------- audio-reactive ring + heart ---------- */
+const vz=$('#viz'),vx=vz.getContext('2d');let VS;
+function vres(){const r=vz.getBoundingClientRect();VS=r.width;vz.width=VS*DPR;vz.height=VS*DPR;vx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',vres);vres();
+function drawViz(t){
+ vx.clearRect(0,0,VS,VS);const cx=VS/2,cy=VS/2,R=VS*.27,B=64;
+ if(analyser)analyser.getByteFrequencyData(freq);
+ else for(let i=0;i<B;i++)freq[i]=100+90*Math.sin(t/400+i*.4);
+ let sum=0;for(let i=0;i<8;i++)sum+=freq[i];bass+=((sum/8/255)-bass)*.25;
+ // soft rings
+ for(let k=0;k<3;k++){const ph=((t/2200)+k/3)%1;vx.strokeStyle=`rgba(255,120,170,${.35*(1-ph)})`;vx.lineWidth=2;
+  vx.beginPath();vx.arc(cx,cy,R*(1+ph*.9+bass*.2),0,7);vx.stroke()}
+ // bars
+ for(let i=0;i<B;i++){
+  const a=i/B*Math.PI*2-Math.PI/2,v=freq[(i<B/2?i:B-1-i)+2]/255,len=4+v*VS*.17;
+  const g=vx.createLinearGradient(cx+Math.cos(a)*R,cy+Math.sin(a)*R,cx+Math.cos(a)*(R+len),cy+Math.sin(a)*(R+len));
+  g.addColorStop(0,'#ff4d8d');g.addColorStop(1,'#ffd9a0');
+  vx.strokeStyle=g;vx.lineWidth=VS*.012;vx.lineCap='round';
+  vx.beginPath();vx.moveTo(cx+Math.cos(a)*(R+6),cy+Math.sin(a)*(R+6));vx.lineTo(cx+Math.cos(a)*(R+6+len),cy+Math.sin(a)*(R+6+len));vx.stroke();
+ }
+ // beating heart
+ const beat=1+bass*.35+Math.sin(t/260)*.03;
+ vx.save();vx.translate(cx,cy-R*.52*beat);vx.shadowColor='#ff3d7f';vx.shadowBlur=30+bass*40;
+ const g2=vx.createLinearGradient(0,0,0,R*1.4);g2.addColorStop(0,'#ff7aa8');g2.addColorStop(1,'#e0194f');
+ vx.fillStyle=g2;heart(vx,0,0,R*1.25*beat);vx.fill();vx.restore();
+}
+
+/* ---------- loop ---------- */
+function loop(t){drawBg(t);drawViz(t);reveal();
+ if(audio.duration)$('#prog').style.width=(audio.currentTime/audio.duration*100)+'%';
+ requestAnimationFrame(loop)}
+const lines=[...document.querySelectorAll('.line')];
+let fallback=0;
+function reveal(){
+ const t=started&&!audio.paused&&audio.currentTime>0?audio.currentTime:(started?Math.max(audio.currentTime,fallback):0);
+ lines.forEach(l=>{if(+l.dataset.t<=t)l.classList.add('show')});
+}
+
+/* ---------- start ---------- */
+$('#open').addEventListener('click',async()=>{
+ gate.classList.add('hide');started=true;
+ try{
+  actx=new (window.AudioContext||window.webkitAudioContext)();
+  const src=actx.createMediaElementSource(audio);analyser=actx.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.82;
+  src.connect(analyser);analyser.connect(actx.destination);await actx.resume();
+ }catch(e){analyser=null}
+ try{await audio.play()}catch(e){}
+ setInterval(()=>{if(audio.paused||audio.currentTime===0)fallback+=1},1000);
+ burst();
+});
+pp.addEventListener('click',()=>{if(audio.paused){audio.play();pp.textContent='❚❚'}else{audio.pause();pp.textContent='▶'}});
+function burst(){for(let i=0;i<30;i++){const p=mk(false);p.y=H*.5+Math.random()*H*.5;p.v=1+Math.random()*2;parts.push(p)}
+ setTimeout(()=>parts.length>60&&parts.splice(46),9000)}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
